@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senin için çabalamak</title>
+    <style>
+        body {
+            background-color: #fff0f5; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            max-width: 600px;
+            text-align: center;
+            animation: fadeInScreen 1s ease-in;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+        }
+
+        
+        .fade-text {
+            opacity: 0;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            animation: fadeIn 2s forwards;
+            animation-delay: 0.5s; 
+        }
+
+        
+        .btn {
+            opacity: 0;
+            background-color: #ff6b81;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+            animation: fadeIn 1.5s forwards;
+            animation-delay: 2.5s; 
+        }
+
+        .btn:hover {
+            background-color: #ff4757;
+        }
+
+        
+        .final-text {
+            
+            font-size: 1.2rem;
+            
+            font-weight: normal;
+            
+            color: #d63031;
+            
+            padding: 0;
+            
+            border: none;
+            
+            border-radius: 0;
+            
+            background-color: transparent;
+            
+            box-shadow: none;
+        }
+
+        @keyframes fadeInScreen {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="screen1" class="screen active">
+        <div class="fade-text">
+            Aşkım senin varlığın gibi senin için çabalamak da benim için neşe kaynağı çünkü seni düşünerek yapıyorum, anlatmak isterim
+        </div>
+        <button class="btn" onclick="nextScreen(2)">Görelim bakalım</button>
+    </div>
+
+    <div id="screen2" class="screen">
+        <img src="abe3903a-d817-4785-8f7b-440e1b8ea298 (1).jpg" alt="Çizim 1">
+        <div class="fade-text">
+            Senin varlığın bana neşe, mutluluk ve huzur katıyor bi tanem
+        </div>
+        <button class="btn" onclick="nextScreen(3)">Sonraki sayfa</button>
+    </div>
+
+    <div id="screen3" class="screen">
+        <img src="e47e7a35-6851-411f-8153-979a4249bf21.jpg" alt="Çizim 2">
+        <div class="fade-text">
+            Bütün amacım senin o gülümsemeni görmek
+        </div>
+        <button class="btn" onclick="nextScreen(4)">Son sayfa</button>
+    </div>
+
+    <div id="screen4" class="screen">
+        <img src="indir.jpg" alt="Sowy Pookie"> <div class="fade-text final-text">
+            Bu o kelimeyi demediğim anlamına gelmiyor, seni kırdığım için özür dilerim
+        </div>
+    </div>
+
+    <script>
+        function nextScreen(screenNumber) {
+            
+            let screens = document.querySelectorAll('.screen');
+            screens.forEach(function(screen) {
+                screen.classList.remove('active');
+            });
+
+            
+            let next = document.getElementById('screen' + screenNumber);
+            if (next) {
+                next.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
